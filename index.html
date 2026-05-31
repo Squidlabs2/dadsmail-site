@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dadsmail</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f1df;
+      --ink: #211f1b;
+      --muted: #6f675c;
+      --line: #bbb09d;
+      --stamp: #b8422e;
+      --button: #2f6858;
+      --button-hover: #234f43;
+      --shadow: rgba(34, 28, 18, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        linear-gradient(90deg, rgba(47, 104, 88, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(184, 66, 46, 0.07) 1px, transparent 1px),
+        #e7ddc8;
+      background-size: 42px 42px;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    main {
+      width: min(100%, 620px);
+      padding: 30px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 22px 60px var(--shadow);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 4rem);
+      line-height: 0.9;
+      letter-spacing: 0;
+    }
+
+    .stamp {
+      flex: 0 0 auto;
+      border: 2px solid var(--stamp);
+      color: var(--stamp);
+      padding: 8px 10px;
+      font: 700 0.72rem/1.1 Arial, sans-serif;
+      text-transform: uppercase;
+      transform: rotate(4deg);
+      text-align: center;
+    }
+
+    .meta {
+      display: grid;
+      gap: 8px;
+      margin: 22px 0;
+      color: var(--muted);
+      font: 0.95rem/1.35 Arial, sans-serif;
+    }
+
+    .meta span {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .subject {
+      margin: 0 0 18px;
+      font-size: clamp(1.35rem, 5vw, 2.2rem);
+      line-height: 1.1;
+    }
+
+    .message {
+      min-height: 6.5rem;
+      margin: 0;
+      font-size: clamp(1.35rem, 5vw, 2rem);
+      line-height: 1.25;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--line);
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 6px;
+      background: var(--button);
+      color: #fffaf0;
+      cursor: pointer;
+      font: 700 1rem/1 Arial, sans-serif;
+      padding: 13px 18px;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: var(--button-hover);
+    }
+
+    button:focus-visible {
+      outline: 3px solid rgba(47, 104, 88, 0.28);
+      outline-offset: 3px;
+    }
+
+    footer {
+      color: var(--muted);
+      font: 0.85rem/1.4 Arial, sans-serif;
+      text-align: right;
+    }
+
+    @media (max-width: 520px) {
+      main { padding: 22px; }
+      header,
+      .actions { display: grid; }
+      .stamp,
+      footer {
+        justify-self: start;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Dadsmail</h1>
+      <div class="stamp">Static<br>Site</div>
+    </header>
+
+    <section class="meta" aria-label="Site details">
+      <div>From: <span>dadsmail operations</span></div>
+      <div>To: <span>whoever keeps checking this</span></div>
+    </section>
+
+    <h2 class="subject" id="subject">Re: lawn status</h2>
+    <p class="message" id="message">The mower knows what it did.</p>
+
+    <div class="actions">
+      <button type="button" id="check-mail">Check Mail</button>
+      <footer>No accounts. No tracking. No useful mail.</footer>
+    </div>
+  </main>
+
+  <script>
+    const messages = [
+      { subject: "Re: lawn status", body: "The mower knows what it did." },
+      { subject: "Fwd: garage temperature", body: "The good flashlight has entered witness protection." },
+      { subject: "Important breaker box update", body: "Everything is labeled except the one that matters." },
+      { subject: "Re: socks in dryer", body: "One has been promoted to shop rag." },
+      { subject: "Meeting notes from the crawlspace", body: "The pipes agreed to stop making that noise when company is over." },
+      { subject: "Grill prophecy", body: "The tongs clicked twice. It is legally cooking now." },
+      { subject: "Case 404: tape measure", body: "Last seen exactly where nobody left it." },
+      { subject: "Unscheduled driveway report", body: "A leaf has been noticed. Further updates pending." },
+      { subject: "Reminder: thermostat", body: "Touch nothing. Wear a sweater with confidence." }
+    ];
+
+    const subject = document.querySelector("#subject");
+    const message = document.querySelector("#message");
+    const button = document.querySelector("#check-mail");
+    let index = 0;
+
+    button.addEventListener("click", () => {
+      index = (index + 1) % messages.length;
+      subject.textContent = messages[index].subject;
+      message.textContent = messages[index].body;
+    });
+  </script>
+</body>
+</html>
