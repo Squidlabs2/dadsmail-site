@@ -3,192 +3,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dadsmail</title>
+  <meta name="theme-color" content="#163b30">
+  <meta name="description" content="Christmas cheer, delivered by Dad. Open a little holiday mail, one questionable dad joke at a time.">
+  <title>Dadsmail — Christmas post</title>
   <style>
-    :root {
-      color-scheme: light;
-      --paper: #f7f1df;
-      --ink: #211f1b;
-      --muted: #6f675c;
-      --line: #bbb09d;
-      --stamp: #b8422e;
-      --button: #2f6858;
-      --button-hover: #234f43;
-      --shadow: rgba(34, 28, 18, 0.18);
+    :root { color-scheme: light; --pine:#163b30; --deep:#102d25; --paper:#fff8e9; --ink:#243b31; --red:#a33536; --gold:#e6c991; --muted:#686858; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--pine); color:var(--paper); font-family:Georgia,"Times New Roman",serif; min-height:100svh; }
+    button { font:inherit; }
+    button:focus-visible, a:focus-visible { outline:3px solid var(--gold); outline-offset:5px; }
+    .page { max-width:1280px; margin:auto; padding:0 56px; position:relative; z-index:1; }
+    .masthead { min-height:102px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #ffffff26; gap:24px; }
+    .brand { font-size:28px; letter-spacing:-1.1px; font-weight:bold; }
+    .brand span { color:var(--gold); }
+    .small { font:11px/1.6 "Courier New",monospace; letter-spacing:2px; text-transform:uppercase; }
+    .masthead .small { color:#e5d7ba; }
+    .layout { min-height:690px; display:grid; grid-template-columns:0.95fr 1.05fr; gap:65px; align-items:center; padding:76px 0 82px; }
+    .eyebrow { color:var(--gold); display:flex; align-items:center; gap:12px; margin:0 0 28px; }
+    .eyebrow::before { content:""; width:26px; height:1px; background:var(--gold); }
+    h1 { font-weight:normal; font-size:clamp(55px,6.4vw,88px); line-height:1.02; letter-spacing:-4px; margin:0 0 28px; }
+    h1 em { color:var(--gold); font-weight:normal; }
+    .intro { font-size:18px; line-height:1.75; color:#e0e2d3; max-width:345px; margin:0; }
+    .signoff { display:flex; gap:15px; align-items:center; margin-top:39px; }
+    .signoff .line { width:37px; height:1px; background:#c8d1b8; }
+    .signoff p { margin:0; font-style:italic; font-size:20px; color:#eedfc1; }
+    .post { position:relative; padding:12px; background:repeating-linear-gradient(135deg,#a33536 0 15px,#fff8e9 15px 29px,#315a49 29px 44px,#fff8e9 44px 58px); box-shadow:0 25px 65px #061c2370; transform:rotate(2deg); }
+    .letter { background:var(--paper); color:var(--ink); padding:30px 30px 25px; position:relative; }
+    .letter-top { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-bottom:24px; border-bottom:1px solid #243b312b; }
+    .postmark { width:105px; height:105px; border:1px solid #a3353670; border-radius:50%; display:flex; flex-direction:column; justify-content:center; align-items:center; color:var(--red); transform:rotate(-13deg); text-align:center; }
+    .postmark span { font:9px/1.65 "Courier New",monospace; letter-spacing:1.3px; }
+    .postmark b { font-size:24px; line-height:1.5; font-weight:normal; }
+    .stamp { width:87px; height:106px; padding:6px; background:#e9ddc2; border:2px dotted #fff8e9; outline:1px solid #b9b49c; text-align:center; transform:rotate(5deg); }
+    .stamp-inner { height:100%; background:var(--pine); color:var(--paper); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .tree { width:0; height:0; border-left:19px solid transparent; border-right:19px solid transparent; border-bottom:39px solid #e6c991; position:relative; margin:7px 0 12px; }
+    .tree::after { content:""; position:absolute; width:6px; height:10px; background:var(--gold); top:37px; left:-3px; }
+    .stamp small { font:8px/1 "Courier New",monospace; letter-spacing:2px; }
+    .address { font:12px/1.9 "Courier New",monospace; margin:23px 0 27px; color:var(--muted); }
+    .address strong { color:var(--ink); font-weight:normal; }
+    .message-content { min-height:183px; }
+    .message-tag { color:var(--red); margin:0 0 12px; font:10px/1.5 "Courier New",monospace; letter-spacing:1.8px; text-transform:uppercase; }
+    h2 { font-size:26px; line-height:1.2; font-weight:normal; letter-spacing:-0.6px; margin:0 0 15px; }
+    .message { font-size:20px; line-height:1.55; margin:0; }
+    .letter-bottom { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:24px; padding-top:18px; border-top:1px dashed #243b314a; color:var(--muted); font:10px/1.6 "Courier New",monospace; }
+    .signature { color:var(--red); font:italic 20px Georgia,serif; }
+    .mail-controls { margin:32px 0 0; text-align:center; transform:rotate(-2deg); }
+    .open-mail { appearance:none; min-height:52px; background:var(--paper); color:var(--pine); border:1px solid var(--paper); padding:14px 24px; font:700 13px/1.4 Arial,sans-serif; cursor:pointer; box-shadow:0 4px 0 #0c281f; transition:transform 150ms,background 150ms; }
+    .open-mail:hover { background:#e6c991; border-color:#e6c991; transform:translateY(-2px); }
+    .open-mail:active { transform:translateY(2px); box-shadow:none; }
+    .open-mail span { margin-left:16px; font-size:18px; }
+    .under-button { color:#d0d9c8; font:11px/1.6 "Courier New",monospace; margin:13px 0 0; }
+    .mailbox { position:relative; padding-bottom:112px; margin-bottom:-112px; }
+    .footer { padding:26px 0; margin-top:34px; border-top:1px solid #ffffff26; display:flex; align-items:center; justify-content:space-between; gap:20px; color:#d0d9c8; font:11px/1.7 "Courier New",monospace; }
+    .footer p { margin:0; }
+    .snow-toggle { min-height:44px; padding:8px 0 8px 14px; border:0; color:#e6c991; cursor:pointer; background:transparent; font:11px "Courier New",monospace; }
+    .snow-toggle:hover { text-decoration:underline; }
+    .snow { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+    .flake { position:absolute; top:-20px; left:var(--x); width:var(--size); height:var(--size); background:#fff8e9; border-radius:50%; opacity:0; animation:fall var(--duration) var(--delay) linear infinite; }
+    @keyframes fall { 0% { transform:translate3d(0,-20px,0); opacity:0; } 8% { opacity:.45; } 92% { opacity:.45; } 100% { transform:translate3d(42px,105vh,0); opacity:0; } }
+    .snow-paused .flake { animation-play-state:paused; visibility:hidden; }
+    .message-content.is-new { animation:arrive 220ms ease-out; }
+    @keyframes arrive { from { opacity:.35; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+    .no-js { color:var(--gold); font:12px/1.6 Arial,sans-serif; }
+    @media (min-width:1400px) { .layout { min-height:calc(100svh - 230px); } }
+    @media (max-width:900px) { .page { padding:0 32px; } .layout { gap:35px; } .letter { padding:25px 22px; } h1 { font-size:65px; } }
+    @media (max-width:700px) {
+      .page { padding:0 24px; } .masthead { min-height:80px; } .masthead .small { font-size:9px; letter-spacing:1px; text-align:right; max-width:110px; }
+      .layout { grid-template-columns:1fr; gap:45px; padding:46px 0 70px; min-height:0; }
+      .eyebrow { margin-bottom:20px; font-size:10px; } h1 { font-size:58px; letter-spacing:-3px; margin-bottom:20px; } h1 > br:first-of-type { display:none; }
+      .intro { max-width:390px; font-size:16px; } .signoff { margin-top:22px; }
+      .mailbox { margin:0; padding:0 0 110px; } .post { transform:rotate(1deg); } .mail-controls { transform:rotate(-1deg); }
+      .message-content { min-height:168px; } .footer { margin-top:0; align-items:flex-start; } .footer p { max-width:210px; } .snow-toggle { flex-shrink:0; }
     }
-
-    * { box-sizing: border-box; }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background:
-        linear-gradient(90deg, rgba(47, 104, 88, 0.08) 1px, transparent 1px),
-        linear-gradient(rgba(184, 66, 46, 0.07) 1px, transparent 1px),
-        #e7ddc8;
-      background-size: 42px 42px;
-      color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
-    }
-
-    main {
-      width: min(100%, 620px);
-      padding: 30px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      box-shadow: 0 22px 60px var(--shadow);
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      align-items: flex-start;
-      padding-bottom: 18px;
-      border-bottom: 2px solid var(--line);
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 8vw, 4rem);
-      line-height: 0.9;
-      letter-spacing: 0;
-    }
-
-    .stamp {
-      flex: 0 0 auto;
-      border: 2px solid var(--stamp);
-      color: var(--stamp);
-      padding: 8px 10px;
-      font: 700 0.72rem/1.1 Arial, sans-serif;
-      text-transform: uppercase;
-      transform: rotate(4deg);
-      text-align: center;
-    }
-
-    .meta {
-      display: grid;
-      gap: 8px;
-      margin: 22px 0;
-      color: var(--muted);
-      font: 0.95rem/1.35 Arial, sans-serif;
-    }
-
-    .meta span {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .subject {
-      margin: 0 0 18px;
-      font-size: clamp(1.35rem, 5vw, 2.2rem);
-      line-height: 1.1;
-    }
-
-    .message {
-      min-height: 6.5rem;
-      margin: 0;
-      font-size: clamp(1.35rem, 5vw, 2rem);
-      line-height: 1.25;
-    }
-
-    .actions {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: center;
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px dashed var(--line);
-    }
-
-    button {
-      appearance: none;
-      border: 0;
-      border-radius: 6px;
-      background: var(--button);
-      color: #fffaf0;
-      cursor: pointer;
-      font: 700 1rem/1 Arial, sans-serif;
-      padding: 13px 18px;
-    }
-
-    button:hover,
-    button:focus-visible {
-      background: var(--button-hover);
-    }
-
-    button:focus-visible {
-      outline: 3px solid rgba(47, 104, 88, 0.28);
-      outline-offset: 3px;
-    }
-
-    footer {
-      color: var(--muted);
-      font: 0.85rem/1.4 Arial, sans-serif;
-      text-align: right;
-    }
-
-    @media (max-width: 520px) {
-      main { padding: 22px; }
-      header,
-      .actions { display: grid; }
-      .stamp,
-      footer {
-        justify-self: start;
-        text-align: left;
-      }
-    }
+    @media (max-width:360px) { .page { padding:0 17px; } .letter { padding:22px 17px; } h1 { font-size:57px; } .postmark { width:90px; height:90px; } .address { font-size:11px; } h2 { font-size:24px; } .message { font-size:18px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } .snow { display:none; } .snow-toggle { display:none; } }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Dadsmail</h1>
-      <div class="stamp">Static<br>Site</div>
+  <div class="snow" aria-hidden="true" id="snow"></div>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">dads<span>mail.</span></div>
+      <div class="small">The Christmas edition<br>Special delivery, as always</div>
     </header>
-
-    <section class="meta" aria-label="Site details">
-      <div>From: <span>dadsmail operations</span></div>
-      <div>To: <span>whoever keeps checking this</span></div>
-    </section>
-
-    <h2 class="subject" id="subject">Re: lawn status</h2>
-    <p class="message" id="message">The mower knows what it did.</p>
-
-    <div class="actions">
-      <button type="button" id="check-mail">Check Mail</button>
-      <footer>No accounts. No tracking. No useful mail.</footer>
-    </div>
-  </main>
-
+    <main class="layout">
+      <section aria-labelledby="title">
+        <p class="eyebrow small">A little good cheer, postage paid</p>
+        <h1 id="title">All is calm.<br> All is bright.<br> <em>Dad hit<br> reply all.</em></h1>
+        <p class="intro">A little Christmas mail from the guy who checks every bulb, saves every bow, and absolutely did not touch the thermostat.</p>
+        <div class="signoff"><span class="line" aria-hidden="true"></span><p>With love, and a very bad joke.</p></div>
+      </section>
+      <section class="mailbox" aria-label="Your Christmas Dadsmail">
+        <article class="post">
+          <div class="letter">
+            <div class="letter-top" aria-hidden="true">
+              <div class="postmark"><span>NORTH POLE POST</span><b>DEC 25</b><span>CHEER ENCLOSED</span></div>
+              <div class="stamp"><div class="stamp-inner"><div class="tree"></div><small>DADSMAIL</small></div></div>
+            </div>
+            <div class="address">FROM: <strong>Dad, holiday operations</strong><br>TO: <strong>You. Yes, you.</strong></div>
+            <div class="message-content" id="mail-content" aria-live="polite" aria-atomic="true">
+              <p class="message-tag">Unsolicited Christmas correspondence</p>
+              <h2 id="subject">Re: the Christmas lights</h2>
+              <p class="message" id="message">One bulb is out. I have narrowed it down to all of them.</p>
+            </div>
+            <div class="letter-bottom"><span id="mail-number">LETTER 01 / 16</span><span class="signature">Love, Dad</span></div>
+          </div>
+        </article>
+        <div class="mail-controls" id="mail-controls" hidden>
+          <button class="open-mail" type="button" id="check-mail">Open another letter <span aria-hidden="true">→</span></button>
+          <p class="under-button">Guaranteed to sleigh. No refunds.</p>
+        </div>
+        <noscript><p class="no-js">Merry Christmas! Turn on JavaScript to open the rest of Dad’s letters.</p></noscript>
+      </section>
+    </main>
+    <footer class="footer">
+      <p>No accounts. No tracking. Just Dad.<br>Merry Christmas from our inbox to yours.</p>
+      <button class="snow-toggle" type="button" id="snow-toggle" aria-pressed="true" hidden>Snow: on</button>
+    </footer>
+  </div>
   <script>
-    const messages = [
-      { subject: "Re: lawn status", body: "The mower knows what it did." },
-      { subject: "Fwd: garage temperature", body: "The good flashlight has entered witness protection." },
-      { subject: "Important breaker box update", body: "Everything is labeled except the one that matters." },
-      { subject: "Re: socks in dryer", body: "One has been promoted to shop rag." },
-      { subject: "Meeting notes from the crawlspace", body: "The pipes agreed to stop making that noise when company is over." },
-      { subject: "Grill prophecy", body: "The tongs clicked twice. It is legally cooking now." },
-      { subject: "Case 404: tape measure", body: "Last seen exactly where nobody left it." },
-      { subject: "Unscheduled driveway report", body: "A leaf has been noticed. Further updates pending." },
-      { subject: "Reminder: thermostat", body: "Touch nothing. Wear a sweater with confidence." }
-    ];
-
-    const subject = document.querySelector("#subject");
-    const message = document.querySelector("#message");
-    const button = document.querySelector("#check-mail");
-    let index = 0;
-
-    button.addEventListener("click", () => {
-      index = (index + 1) % messages.length;
-      subject.textContent = messages[index].subject;
-      message.textContent = messages[index].body;
-    });
+    (() => {
+      'use strict';
+      const messages = [
+        { subject: 'Re: the Christmas lights', body: 'One bulb is out. I have narrowed it down to all of them.' },
+        { subject: 'Official thermostat policy', body: 'The weather outside is frightful. The thermostat inside is still not to be touched.' },
+        { subject: 'Fwd: a wrapping breakthrough', body: 'I used the entire roll of tape. You may need a building permit to open your present.' },
+        { subject: 'Christmas tree status report', body: 'It is leaning a little. We are calling it festive posture.' },
+        { subject: 'Re: Santa’s parking situation', body: 'I cleared a spot on the roof. If he blocks the gutters, we are having a conversation.' },
+        { subject: 'An important gift announcement', body: 'I got you a broken drum for Christmas. You just cannot beat it.' },
+        { subject: 'The annual bow collection', body: 'Do not throw that away. That bow has been in this family longer than you have.' },
+        { subject: 'Re: cookies left for Santa', body: 'Quality control is complete. Please leave a second batch.' },
+        { subject: 'A seasonal safety reminder', body: 'I told the ladder we were putting up lights. It said that was a step in the right direction.' },
+        { subject: 'Report from the reindeer department', body: 'What do you call a reindeer with bad manners? Rude-olph. I will see myself out.' },
+        { subject: 'The driveway has been inspected', body: 'Three snowflakes landed. I am going to the hardware store, just in case.' },
+        { subject: 'Re: the outdoor extension cord', body: 'It reached perfectly last year. Apparently the house has moved.' },
+        { subject: 'Holiday budget update', body: 'The best present is your presence. Conveniently, it also requires no batteries.' },
+        { subject: 'A note about the tree skirt', body: 'Nice outfit. I did not realize the tree had plans this evening.' },
+        { subject: 'Christmas dinner is under control', body: 'The tongs have been clicked twice. The holiday may now officially begin.' },
+        { subject: 'One last thing before you go', body: 'Drive safe. Take some leftovers. Call when you get home. Merry Christmas, kiddo.' }
+      ];
+      const subject = document.getElementById('subject');
+      const message = document.getElementById('message');
+      const number = document.getElementById('mail-number');
+      const content = document.getElementById('mail-content');
+      const button = document.getElementById('check-mail');
+      const snowButton = document.getElementById('snow-toggle');
+      let index = 0;
+      document.getElementById('mail-controls').hidden = false;
+      button.addEventListener('click', () => {
+        index = (index + 1) % messages.length;
+        subject.textContent = messages[index].subject;
+        message.textContent = messages[index].body;
+        number.textContent = `LETTER ${String(index + 1).padStart(2, '0')} / ${messages.length}`;
+        content.classList.remove('is-new');
+        void content.offsetWidth;
+        content.classList.add('is-new');
+      });
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const snow = document.getElementById('snow');
+      for (let i = 0; i < 22; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'flake';
+        flake.style.setProperty('--x', `${(i * 47) % 100}%`);
+        flake.style.setProperty('--size', `${2 + i % 3}px`);
+        flake.style.setProperty('--duration', `${14 + i % 11}s`);
+        flake.style.setProperty('--delay', `${-i * 1.7}s`);
+        snow.appendChild(flake);
+      }
+      let snowEnabled = !reducedMotion.matches;
+      function updateSnow() {
+        document.body.classList.toggle('snow-paused', !snowEnabled || reducedMotion.matches);
+        snowButton.setAttribute('aria-pressed', String(snowEnabled && !reducedMotion.matches));
+        snowButton.textContent = `Snow: ${snowEnabled && !reducedMotion.matches ? 'on' : 'off'}`;
+      }
+      snowButton.hidden = false;
+      snowButton.addEventListener('click', () => { snowEnabled = !snowEnabled; updateSnow(); });
+      reducedMotion.addEventListener('change', updateSnow);
+      updateSnow();
+    })();
   </script>
 </body>
 </html>
